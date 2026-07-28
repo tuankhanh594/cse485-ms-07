@@ -1,26 +1,39 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Danh sách Sản phẩm</title>
-</head>
-<body>
-    <h1>Danh sách Sản phẩm</h1>
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>ID</th>
-            <th>Tên sản phẩm</th>
-            <th>Giá</th>
-        </tr>
-        @foreach($products as $product)
-        <tr>
-            <td>{{ $product['id'] }}</td>
-            <td>{{ $product['name'] }}</td>
-            <td>{{ number_format($product['price']) }} VNĐ</td>
-        </tr>
-        @endforeach
-    </table>
-    <br>
-    <a href="{{ route('admin.dashboard') }}">Quay lại Dashboard</a>
-</body>
-</html>
+@extends('layouts.admin')
+
+@section('title', 'Sản phẩm')
+@section('page_heading', 'Quản lý Sản phẩm')
+
+@section('content')
+    <div class="card">
+        <a href="{{ route('admin.products.create') }}" class="btn">Thêm mới</a>
+        
+        <!-- fake data P07; thay Eloquent P09–11 -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>iPhone 15 Pro Max</td>
+                    <td>Điện thoại</td>
+                    <td>30,000,000 VNĐ</td>
+                    <td>Sửa | Xóa</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>MacBook Pro M3</td>
+                    <td>Laptop</td>
+                    <td>40,000,000 VNĐ</td>
+                    <td>Sửa | Xóa</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+@endsection

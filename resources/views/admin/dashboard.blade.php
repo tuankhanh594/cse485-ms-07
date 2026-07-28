@@ -1,15 +1,13 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Admin Dashboard</title>
-</head>
-<body>
-    <h1>Trang Quản Trị (Dashboard)</h1>
-    <ul>
-        <li><a href="{{ route('admin.categories.index') }}">Quản lý danh mục</a></li>
-        <li><a href="{{ route('admin.products.index') }}">Quản lý sản phẩm</a></li>
-        <li><a href="/about">Trang Giới thiệu</a></li>
-    </ul>
-</body>
-</html>
+@extends('layouts.admin')
+
+@section('title', 'Tổng quan')
+@section('page_heading', 'Tổng quan (Dashboard)')
+
+@section('content')
+    <div class="card">
+        <h1>Chào mừng đến Admin Dashboard</h1>
+        <p>Đây là layout master bằng Blade (@extends / @section / @yield).</p>
+        <br>
+        <a href="/admin/flash-demo" class="btn">Chạy thử Flash Demo</a>
+    </div>
+@endsection
